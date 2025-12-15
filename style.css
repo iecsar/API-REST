@@ -51,6 +51,8 @@ body {
     display: flex;
     flex-direction: column;
     z-index: 20; 
+    /* Fix para que la barra lateral sea desplazable si es muy alta en el escritorio */
+    overflow-y: auto; 
 }
 
 .sidebar h1 {
@@ -114,6 +116,7 @@ body {
     border: 2px solid #1e90ff;
     outline: none;
     transition: transform 0.2s, box-shadow 0.2s;
+    box-sizing: border-box; /* Asegura que el padding no desborde el ancho */
 }
 
 .sidebar input:focus {
@@ -148,6 +151,7 @@ body {
     text-align: center;
     box-shadow: 0 15px 30px rgba(0,0,0,0.3);
     animation: aparecer 0.4s ease;
+    margin: 0 auto; 
 }
 
 #resultado h2 {
@@ -207,6 +211,7 @@ body {
     align-items: center;
     gap: 15px;
     margin-bottom: 20px;
+    text-align: left; 
 }
 
 .header-region h2 {
@@ -340,5 +345,122 @@ body {
         /* final */
         text-shadow: 0 0 15px rgba(57, 105, 119, 1), 0 0 10px rgba(255, 255, 255, 0.7);
         color: #396977; 
+    }
+}
+/* Móvil reglas */
+
+/* Aplicar a pantallas de 768px o menos (típico para tabletas y móviles) */
+@media (max-width: 768px) {
+    
+    .app {
+        flex-direction: column; /* Apila el sidebar y el contenido verticalmente */
+        height: auto; /* Permite que el contenido determine la altura total */
+    }
+
+    .sidebar {
+        width: 100%; /* El sidebar ocupa todo el ancho */
+        height: auto;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2); 
+        padding: 15px; 
+        position: relative; 
+        z-index: 30; 
+        overflow-y: visible; 
+    }
+
+    .contenido {
+        padding: 15px; 
+        align-items: center; 
+        min-height: 50vh; 
+    }
+
+    .fondo-mapa-decorativo {
+        top: 0;
+        left: 0;
+        position: fixed; /* Fija el mapa al fondo de la ventana */
+        z-index: 5; 
+    }
+
+    .fondo-mapa-decorativo img {
+        width: 100%; 
+        height: 100%;
+        object-fit: contain; /* Asegura que el mapa se vea completo */
+        opacity: 0.02; /* Muy sutil */
+        transform: none; /* Quitar la rotación */
+        position: absolute; 
+        bottom: 0;
+        right: 0;
+    }
+
+/* legiblidad */
+    .filtros {
+        margin-top: 10px;
+    }
+    
+    .regiones {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); 
+        gap: 8px; 
+    }
+    
+    .regiones div {
+        margin: 0; 
+        text-align: center;
+        padding: 10px 5px; 
+    }
+    
+    .regiones div:hover {
+        transform: none; 
+    }
+
+    .region-activa::after {
+        content: none;
+    }
+    
+    /* Ajustes para el input y botón de búsqueda */
+    .buscador {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    /* El contenedor del resultado se ajusta a todo el ancho disponible */
+    #resultado {
+        padding: 15px;
+        border-radius: 12px;
+        box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        max-width: 100%; 
+    }
+
+    /* Reducir el tamaño de las banderas/mapas individuales */
+    #resultado img, .mapa-region {
+        width: 100%;
+        max-width: 250px; 
+    }
+
+    /* Asegurar que el grid de países se vea bien */
+    .grid-paises {
+        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+        gap: 10px; 
+        max-height: none; 
+        overflow-y: visible;
+        padding: 0;
+    }
+    
+    .pais-card {
+        padding: 10px;
+        border-radius: 10px;
+    }
+
+    .pais-card img {
+        max-width: 100px;
+    }
+    
+    /* Reducir tamaño de fuente en estadísticas iniciales */
+    .estadisticas-iniciales h2 {
+        font-size: 1.5em;
+    }
+    
+    .estadisticas-iniciales p {
+        font-size: 0.9em;
     }
 }
